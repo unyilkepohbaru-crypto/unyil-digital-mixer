@@ -105,6 +105,49 @@ button.active,.primary{background:linear-gradient(#20a7e9,#07518c);border-color:
 @media(max-width:1450px){.console-layout{grid-template-columns:1fr}.channelgrid{grid-template-columns:repeat(6,minmax(95px,1fr))}}
 @media(max-width:760px){.channelgrid{grid-template-columns:repeat(4,minmax(82px,1fr))}.topnav{overflow:auto}.bottom-layout{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.channelgrid{grid-template-columns:repeat(3,minmax(85px,1fr))}.bottom-layout{grid-template-columns:1fr}.channel .meter{height:100px}}
+</style><style>
+/* FIX: REAL VERTICAL FADER WITH VISIBLE METALLIC HANDLE */
+.channel .ctrl:nth-of-type(4){
+  clear:none!important;float:right;width:calc(100% - 25px);height:145px!important;
+  display:flex!important;flex-direction:column;align-items:center;justify-content:space-between;
+  margin:7px 0 9px!important;padding:0 2px;
+}
+.channel .ctrl:nth-of-type(4) label{width:100%;font-size:8px;text-align:center}
+.channel .ctrl:nth-of-type(4) input[type=range]{
+  appearance:none!important;-webkit-appearance:none!important;
+  writing-mode:vertical-lr!important;direction:rtl!important;
+  width:24px!important;min-width:24px;height:112px!important;min-height:112px;
+  margin:2px auto!important;padding:0!important;background:transparent!important;
+  border:0!important;box-shadow:none!important;accent-color:#dce5ec;
+  cursor:ns-resize;touch-action:pan-x;
+}
+.channel .ctrl:nth-of-type(4) input[type=range]::-webkit-slider-runnable-track{
+  width:8px;height:100%;border:1px solid #89949d;border-radius:5px;
+  background:linear-gradient(90deg,#070a0d,#87929b 28%,#252c33 52%,#05080b 80%);
+  box-shadow:inset 0 0 4px #000,0 0 2px #fff5;
+}
+.channel .ctrl:nth-of-type(4) input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:28px;height:19px;margin-left:-10px;margin-top:0;
+  border:1px solid #e3e9ee;border-radius:3px;
+  background:linear-gradient(180deg,#fff 0,#9ea8b1 18%,#e6eaed 45%,#6b747c 52%,#d7dde1 78%,#555e66 100%);
+  box-shadow:0 2px 5px #000, inset 0 1px 2px #fff;
+}
+.channel .ctrl:nth-of-type(4) input[type=range]::-moz-range-track{
+  width:8px;border:1px solid #89949d;border-radius:5px;
+  background:linear-gradient(90deg,#070a0d,#87929b 28%,#252c33 52%,#05080b 80%);
+}
+.channel .ctrl:nth-of-type(4) input[type=range]::-moz-range-thumb{
+  width:26px;height:17px;border:1px solid #e3e9ee;border-radius:3px;
+  background:linear-gradient(180deg,#fff 0,#9ea8b1 18%,#e6eaed 45%,#6b747c 52%,#d7dde1 78%,#555e66 100%);
+  box-shadow:0 2px 5px #000,inset 0 1px 2px #fff;
+}
+.channel .ctrl:nth-of-type(4) label b{color:#21dfff;font-size:9px}
+.channel .btnrow{clear:both!important}
+@media(max-width:760px){
+ .channel .ctrl:nth-of-type(4){height:125px!important}
+ .channel .ctrl:nth-of-type(4) input[type=range]{height:96px!important;min-height:96px}
+}
 </style></head><body>
 <header><div class="brandblock"><div class="brandmark">▶</div><div><div class="brand">UNYIL <em>DIGITAL MIXER</em></div><div class="sub">PROFESSIONAL AUDIO MIXER • LIVE STREAMING</div></div></div><nav class="topnav"><a href="#channels-section">CHANNELS</a><a href="#fx">EFFECTS</a><a href="#master">MASTER</a><a href="#pads-section">SAMPLE PAD</a></nav><div class="status"><i></i><span id="state">READY</span></div></header>
 <main>
