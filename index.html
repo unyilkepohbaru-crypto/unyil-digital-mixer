@@ -565,6 +565,98 @@ header{width:1320px!important;min-width:1320px!important}
 .eq-actions button{font-size:9px!important;padding:6px 10px!important}
 @media(max-width:760px){.channel .faderbank{grid-template-rows:18px 132px!important;height:156px!important;min-height:156px!important;flex-basis:156px!important}.channel .faderbank .fader-control{grid-template-rows:18px 132px!important;height:150px!important;min-height:150px!important}.channel .faderbank .fader-control .fader-slot,.channel .faderbank>.meter{height:132px!important;min-height:132px!important}.channel .faderbank .fader-control .fader-slot input[type=range]{width:112px!important;min-width:112px!important}}
 </style>
+
+<style id="reference-style-fader-layout">
+/* Reference-style console fader: LED meter LEFT, long metal fader RIGHT */
+.channelgrid{column-gap:8px!important;row-gap:8px!important}
+.channel{padding:8px 7px 10px!important}
+.channel .faderbank{
+ display:grid!important;
+ grid-template-columns:12px minmax(0,1fr)!important;
+ grid-template-rows:22px 154px!important;
+ column-gap:12px!important;
+ align-items:stretch!important;
+ height:184px!important;min-height:184px!important;flex:0 0 184px!important;
+ padding:5px 6px!important;margin:2px 0 5px!important;
+ box-sizing:border-box!important;
+ background:linear-gradient(180deg,#0a1119,#151f29 45%,#080d13)!important;
+ border:1px solid #465766!important;border-radius:4px!important;
+ box-shadow:inset 0 1px 4px #000,inset 0 0 0 1px #ffffff0a!important;
+}
+.channel .faderbank>.meter{
+ grid-column:1!important;grid-row:2!important;
+ display:block!important;position:relative!important;
+ width:10px!important;min-width:10px!important;height:154px!important;min-height:154px!important;
+ margin:0!important;align-self:stretch!important;overflow:hidden!important;
+ border:1px solid #536575!important;border-radius:2px!important;
+ background:repeating-linear-gradient(to top,#080d12 0 4px,#273542 4px 5px)!important;
+ box-shadow:inset 0 0 4px #000!important;
+}
+.channel .faderbank>.meter i{
+ position:absolute!important;left:0!important;bottom:0!important;width:100%!important;
+ height:5%!important;
+ background:linear-gradient(to top,#13c86a 0 65%,#e4d22b 82%,#f04b39 100%)!important;
+ box-shadow:0 0 5px #19e77a!important;
+}
+.channel .faderbank .fader-control{
+ grid-column:2!important;grid-row:1/3!important;
+ display:grid!important;grid-template-rows:22px 154px!important;
+ width:100%!important;height:176px!important;min-height:176px!important;
+ min-width:0!important;flex:none!important;margin:0!important;padding:0!important;
+ align-items:stretch!important;justify-items:stretch!important;
+}
+.channel .faderbank .fader-control>label{
+ grid-row:1!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ height:22px!important;min-height:22px!important;line-height:22px!important;
+ margin:0!important;padding:0!important;font-size:9px!important;letter-spacing:.4px!important;
+ color:#dce5ec!important;
+}
+.channel .faderbank .fader-control .fader-slot{
+ grid-row:2!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ position:relative!important;width:100%!important;height:154px!important;min-height:154px!important;
+ overflow:visible!important;
+}
+.channel .faderbank .fader-control .fader-slot input[type=range]{
+ position:static!important;display:block!important;
+ width:132px!important;min-width:132px!important;height:30px!important;min-height:30px!important;
+ margin:0!important;padding:0!important;
+ transform:rotate(-90deg)!important;transform-origin:center!important;
+ appearance:none!important;-webkit-appearance:none!important;
+ writing-mode:horizontal-tb!important;direction:ltr!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ accent-color:#dce5ed!important;touch-action:pan-x pan-y!important;
+}
+.channel .faderbank .fader-control .fader-slot input[type=range]::-webkit-slider-runnable-track{
+ height:10px!important;border:1px solid #83909a!important;border-radius:2px!important;
+ background:linear-gradient(180deg,#080d12 0%,#26323c 22%,#101820 50%,#303d47 78%,#080d12 100%)!important;
+ box-shadow:inset 0 1px 4px #000,inset 0 -1px 2px #ffffff22!important;
+}
+.channel .faderbank .fader-control .fader-slot input[type=range]::-webkit-slider-thumb{
+ -webkit-appearance:none!important;appearance:none!important;
+ width:34px!important;height:24px!important;margin-top:-8px!important;
+ border:1px solid #e0e6ea!important;border-radius:3px!important;
+ background:linear-gradient(180deg,#f5f7f8 0%,#aab4bc 18%,#e8edf0 36%,#68747e 50%,#dce2e6 67%,#727e87 100%)!important;
+ box-shadow:0 2px 5px #000,inset 0 1px 2px #fff!important;
+}
+.channel .faderbank .fader-control .fader-slot input[type=range]::-moz-range-track{
+ height:10px!important;border:1px solid #83909a!important;border-radius:2px!important;
+ background:linear-gradient(180deg,#080d12,#26323c 22%,#101820 50%,#303d47 78%,#080d12)!important;
+}
+.channel .faderbank .fader-control .fader-slot input[type=range]::-moz-range-thumb{
+ width:34px!important;height:24px!important;border:1px solid #e0e6ea!important;border-radius:3px!important;
+ background:linear-gradient(180deg,#f5f7f8,#aab4bc 18%,#e8edf0 36%,#68747e 50%,#dce2e6 67%,#727e87)!important;
+ box-shadow:0 2px 5px #000!important;
+}
+@media(max-width:760px){
+ .channelgrid{column-gap:8px!important}
+ .channel .faderbank{grid-template-rows:22px 146px!important;height:176px!important;min-height:176px!important;flex-basis:176px!important;column-gap:10px!important}
+ .channel .faderbank>.meter{height:146px!important;min-height:146px!important}
+ .channel .faderbank .fader-control{grid-template-rows:22px 146px!important;height:168px!important;min-height:168px!important}
+ .channel .faderbank .fader-control .fader-slot,.channel .faderbank .fader-control .fader-slot input{height:146px!important}
+ .channel .faderbank .fader-control .fader-slot input[type=range]{width:124px!important;min-width:124px!important;height:30px!important}
+}
+</style>
+
 </head><body>
 <header><div class="brandblock"><div class="brandmark">▶</div><div><div class="brand">UNYIL <em>DIGITAL MIXER</em></div><div class="sub">PROFESSIONAL AUDIO MIXER • LIVE STREAMING</div></div></div><nav class="topnav"><a href="#channels-section">⌂ HOME</a><a href="#eq31">∿ EQ</a><a href="#compressor-panel"> COMP</a><a href="#reverb-panel"> REVERB</a><a href="#delay-panel">◷ DELAY</a><a href="#crossover-panel"> CROSSOVER</a></nav><div class="status"><i></i><span id="state">READY</span></div></header>
 <main>
