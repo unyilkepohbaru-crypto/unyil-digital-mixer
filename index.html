@@ -430,6 +430,87 @@ header{background:linear-gradient(180deg,#202d3a,#0b121b)!important;border-botto
 .sample-panel .pad button:active{transform:translateY(1px);background:linear-gradient(145deg,#0a8dca,#075078)!important}
 select,button{border-radius:4px!important}
 button{box-shadow:inset 0 1px #ffffff20,0 2px 4px #0008}
+</style><style>
+
+/* REFERENCE LAYOUT — UNYIL DIGITAL MIXER */
+html,body{min-height:100%;background:#05080e!important}
+body{background:radial-gradient(ellipse at 50% -24%,#27394e 0,#0b111a 62%,#04070c 100%)!important}
+header{height:96px;min-height:96px;padding:8px 18px!important;display:grid!important;grid-template-columns:270px 1fr 220px!important;gap:12px!important;background:linear-gradient(180deg,#182433,#070c14 88%)!important;border-bottom:2px solid #167fc7!important}
+.brandblock{gap:10px!important}.brandmark{font-size:34px!important;padding:5px 10px!important;border-radius:9px!important}
+.brand{font-size:25px!important;line-height:1.05!important}.sub{font-size:10px!important;line-height:1.25!important}
+.topnav{justify-content:center!important;gap:6px!important;min-width:0}
+.topnav a{min-width:82px;text-align:center;padding:14px 9px!important;border-radius:12px!important;background:linear-gradient(180deg,#1b2637,#080e18)!important;border-color:#35465b!important;font-size:12px!important;box-shadow:inset 0 1px #fff2,0 3px 8px #0009}
+.topnav a:first-child{background:linear-gradient(180deg,#00aaff,#064baf)!important;border:2px solid #3bc8ff!important;box-shadow:0 0 15px #078fff!important}
+.status{justify-self:end;font-size:14px!important;padding:10px 14px!important;border-radius:10px!important}
+main{max-width:none!important;width:100%!important;padding:8px 8px 10px!important}
+.console-layout{grid-template-columns:minmax(0,3.12fr) minmax(300px,1.04fr)!important;gap:8px!important;align-items:stretch!important}
+.channel-panel{padding:8px 6px!important;min-width:0!important}
+.sectionrow{margin-bottom:5px!important}.sectionrow .tag{font-size:9px!important}
+.channelgrid{grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:4px!important}
+.channel{min-width:0!important;min-height:560px!important;height:100%!important;padding:6px 4px 8px!important;border-radius:7px!important}
+.channel .chhead{min-height:37px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:2px!important;text-align:center!important;font-size:10px!important}
+.channel .chhead b{display:block!important;width:100%!important;font-size:16px!important;border-radius:5px!important;padding:4px 0!important;background:linear-gradient(90deg,#0878dc,#04b7f0)!important;color:white!important}
+.channel:nth-child(3n+2) .chhead b{background:linear-gradient(90deg,#00a77a,#13dc78)!important}
+.channel:nth-child(3n+3) .chhead b{background:linear-gradient(90deg,#a96b00,#f5cf00)!important}
+.channel .chhead span{font-size:10px!important}
+.channel .gain-control{height:82px!important;margin:3px 0 5px!important}
+.channel .gain-control input[type=range],.channel .pan-control input[type=range]{width:58px!important;height:58px!important}
+.channel .channel-switches{display:none!important}
+.channel .faderbank{height:174px!important;min-height:174px!important;flex-basis:174px!important}
+.channel .faderbank .meter{height:145px!important;min-height:145px!important}
+.channel .fader-readout{font-size:15px!important;font-weight:900!important;text-align:center!important;margin:3px 0!important}
+.channel .btnrow{gap:3px!important;margin:2px 0!important}
+.channel .btnrow button{font-size:9px!important;padding:5px 1px!important}
+.channel .pan-control{height:68px!important;margin:2px 0 0!important}
+.channel .pan-control input[type=range]{width:48px!important;height:48px!important}
+.channel .eq-mini{display:none!important}
+.channel .route-control{display:none!important}
+.console-side{gap:7px!important}
+.console-side .panel{padding:9px!important}
+.eq31-panel{flex:1 1 38%!important;min-height:185px!important}
+#eqCurve{width:100%!important;height:145px!important}
+.fx-panel{flex:1 1 36%!important}
+.fx-panel .fxgrid{grid-template-columns:1fr 1fr!important;gap:6px!important}
+.fx-panel .band{padding:8px!important;min-width:0!important}
+.fx-panel #compressor-panel{grid-column:1/-1!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+.fx-panel #compressor-panel strong{grid-column:1/-1!important}
+.fx-panel .ctrl{margin:4px 0!important}
+.fx-panel .ctrl label{font-size:8px!important}
+.crossover-panel .four{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important}
+.crossover-panel .band{padding:6px 3px!important;text-align:center!important}
+.bottom-layout{grid-template-columns:minmax(220px,1.05fr) minmax(360px,1.85fr) minmax(250px,1.1fr) minmax(90px,.34fr)!important;gap:8px!important;margin-top:8px!important}
+.bottom-layout>.panel{min-width:0!important;padding:9px!important;min-height:145px!important}
+.device-actions,.device-panel .hint,.device-panel .btnrow{display:none!important}
+.device-stack{gap:8px!important}.device-stack>label{font-size:12px!important}
+.device-stack select{min-height:40px!important;font-size:12px!important}
+.master-panel .masterline{display:flex!important;align-items:center!important;gap:14px!important}
+.master-panel .masterline .ctrl{min-width:90px!important;flex:1!important}
+.master-panel .masterline input[type=range]{height:65px!important}
+.master-panel .meterbig{height:22px!important}
+.master-transport{display:flex!important;justify-content:flex-end!important;gap:8px!important}
+.master-transport button{min-width:58px!important;min-height:48px!important;font-size:20px!important}
+.samplegrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+.sample-panel .pad button{min-height:43px!important;padding:5px 2px!important;font-size:11px!important}
+.logo-panel{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+.logo-panel .headphone-mark{font-size:38px!important}.logo-panel strong{font-size:18px!important}.logo-panel small{font-size:9px!important}
+.auxiliary-panel,main>section.panel:not(.console-layout):not(.bottom-layout){display:none!important}
+@media(max-width:1100px){
+ header{grid-template-columns:1fr!important;height:auto!important;min-height:0!important}
+ .topnav{justify-content:flex-start!important;overflow-x:auto!important}
+ .console-layout{grid-template-columns:minmax(0,1fr)!important}
+ .channel-panel{overflow-x:auto!important}
+ .channelgrid{grid-template-columns:repeat(12,minmax(78px,1fr))!important;min-width:1000px!important}
+ .console-side{display:grid!important;grid-template-columns:1fr 1fr!important}
+ .eq31-panel{grid-column:1/-1!important}
+ .bottom-layout{grid-template-columns:1fr 1fr!important}
+}
+@media(max-width:650px){
+ header{padding:8px!important}.brand{font-size:19px!important}
+ .console-side{grid-template-columns:1fr!important}
+ .bottom-layout{grid-template-columns:1fr 1fr!important}
+ .bottom-layout>.panel{min-height:130px!important}
+}
+
 </style></head><body>
 <header><div class="brandblock"><div class="brandmark">▶</div><div><div class="brand">UNYIL <em>DIGITAL MIXER</em></div><div class="sub">PROFESSIONAL AUDIO MIXER • LIVE STREAMING</div></div></div><nav class="topnav"><a href="#channels-section">⌂ HOME</a><a href="#eq31">∿ EQ</a><a href="#compressor-panel"> COMP</a><a href="#reverb-panel"> REVERB</a><a href="#delay-panel">◷ DELAY</a><a href="#crossover-panel"> CROSSOVER</a></nav><div class="status"><i></i><span id="state">READY</span></div></header>
 <main>
