@@ -1273,4 +1273,30 @@ buildChannels();buildBands();buildEqBands();enableEqCurveTouch();refreshPads();d
 })();
 </script>
 
+
+<style id="channel-eq-controls-always-visible">
+/* Semua kontrol EQ/FX ditampilkan langsung pada strip channel masing-masing */
+.channel .channel-eq-button{display:none!important}
+.channel .eq-mini{display:block!important;position:static!important;visibility:visible!important;opacity:1!important;transform:none!important;max-height:none!important;height:auto!important;overflow:visible!important;margin:7px 0 2px!important;padding:7px 5px!important;border:1px solid #526579!important;border-radius:5px!important;background:linear-gradient(180deg,#1b2a38,#0c141e)!important;box-shadow:inset 0 1px 4px #ffffff12!important}
+.channel .eq-mini .channel-strip-title{display:block!important;text-align:center!important;font-size:8px!important;font-weight:900!important;letter-spacing:.45px!important;color:#5de5ff!important;margin:0 0 5px!important}
+.channel .eq-mini .strip-eq{display:grid!important;grid-template-columns:22px minmax(0,1fr)!important;gap:2px 4px!important;align-items:center!important}
+.channel .eq-mini .strip-eq>span{font-size:8px!important;font-weight:900!important;color:#c8d7e5!important}
+.channel .eq-mini .strip-eq .ctrl{margin:1px 0!important;min-width:0!important}
+.channel .eq-mini .strip-eq .ctrl label{display:none!important}
+.channel .eq-mini .strip-eq input[type=range],.channel .eq-mini .strip-fx input[type=range]{width:100%!important;min-width:0!important;height:13px!important;margin:0!important}
+.channel .eq-mini .strip-fx{display:grid!important;grid-template-columns:1fr!important;gap:5px!important;margin-top:7px!important}
+.channel .eq-mini .strip-fx label{display:grid!important;grid-template-columns:1fr auto!important;gap:1px 3px!important;font-size:7px!important;font-weight:800!important;color:#b9c8d6!important}
+.channel .eq-mini .strip-fx label input{grid-column:1/-1!important}
+.channel .eq-mini .strip-fx label b{font-size:7px!important;color:#6ce9ff!important}
+.channel .eq-mini .strip-routing{display:none!important}
+.channel .eq-mini .strip-eq .ctrl input[type=range]{accent-color:#29d8ff!important}
+.channel .eq-mini .strip-fx input[type=range]{accent-color:#42e89a!important}
+</style>
+<script id="channel-eq-controls-inline">
+(function(){
+ document.querySelectorAll('.channel .eq-mini').forEach(el=>el.classList.add('eq-controls-inline'));
+ document.querySelectorAll('.channel .channel-eq-button').forEach(el=>el.remove());
+})();
+</script>
+
 </body></html>
