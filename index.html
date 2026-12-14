@@ -1299,4 +1299,39 @@ buildChannels();buildBands();buildEqBands();enableEqCurveTouch();refreshPads();d
 })();
 </script>
 
+<style id="visible-spectrum-longer-fader">
+/* Beri ruang agar meter spektrum terlihat penuh dan fader lebih panjang sekitar 3 cm */
+.channel .faderbank{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:8px!important;height:335px!important;min-height:335px!important;flex:0 0 335px!important;
+  overflow:visible!important;padding:8px 3px!important;
+}
+.channel .faderbank>.meter.dual-spectrum{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;left:auto!important;top:auto!important;float:none!important;
+  flex:0 0 22px!important;width:22px!important;min-width:22px!important;
+  height:315px!important;min-height:315px!important;align-self:center!important;
+  overflow:hidden!important;
+}
+.channel .faderbank>.fader-control{
+  display:flex!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;float:none!important;clear:none!important;
+  flex:1 1 auto!important;width:calc(100% - 34px)!important;
+  height:325px!important;min-height:325px!important;margin:0!important;
+}
+.channel .faderbank .fader-slot{
+  display:block!important;height:305px!important;min-height:305px!important;
+  flex:1 1 auto!important;overflow:visible!important;
+}
+.channel .faderbank .fader-slot input[type=range]{
+  width:290px!important;min-width:290px!important;
+}
+@media(max-width:760px){
+  .channel .faderbank{height:335px!important;min-height:335px!important;flex-basis:335px!important}
+  .channel .faderbank>.meter.dual-spectrum{height:315px!important;min-height:315px!important}
+  .channel .faderbank>.fader-control{height:325px!important;min-height:325px!important}
+  .channel .faderbank .fader-slot{height:305px!important;min-height:305px!important}
+  .channel .faderbank .fader-slot input[type=range]{width:290px!important;min-width:290px!important}
+}
+</style>
 </body></html>
