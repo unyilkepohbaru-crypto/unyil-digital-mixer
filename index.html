@@ -1108,6 +1108,36 @@ main>section:not(.console-layout):not(.bottom-layout){display:none!important}
 .channel .channel-input button{width:100%!important;min-height:25px!important;padding:3px 1px!important;font-size:8px!important;font-weight:900!important}
 .channel .channel-input button.active{background:linear-gradient(#167d55,#0b4935)!important;border-color:#35d99a!important}
 </style>
+
+<style>
+/* EXTENDED FADER BANK + TWO SIDE INDICATOR LAMPS */
+.channel{min-height:690px!important}
+.channel .faderbank{
+ position:relative!important;height:253px!important;min-height:253px!important;flex-basis:253px!important;
+ padding:5px 15px 5px 2px!important;gap:4px!important;overflow:visible!important
+}
+.channel .faderbank .meter{height:220px!important;min-height:220px!important}
+.channel .faderbank .fader-control{
+ height:240px!important;min-height:240px!important;width:calc(100% - 24px)!important;flex:1 1 auto!important
+}
+.channel .faderbank .fader-slot{height:220px!important;min-height:220px!important}
+.channel .faderbank .fader-slot input[type=range]{width:205px!important;min-width:205px!important}
+.channel .faderbank:before,.channel .faderbank:after{
+ content:"";position:absolute;right:4px;width:7px;height:7px;border-radius:50%;z-index:4;
+ border:1px solid #aeb8c0;background:#17212a;box-shadow:inset 0 1px 2px #000,0 0 2px #000
+}
+.channel .faderbank:before{top:44%;background:#20ef64;border-color:#aaffc7;box-shadow:0 0 5px #20ef64,0 0 10px #20ef64}
+.channel .faderbank:after{top:51%;background:#ffc52e;border-color:#ffe8a0;box-shadow:0 0 5px #ffc52e,0 0 9px #ffc52e}
+@media(max-width:760px){
+ .channel{min-height:690px!important}
+ .channel .faderbank{height:253px!important;min-height:253px!important;flex-basis:253px!important}
+ .channel .faderbank .meter{height:220px!important;min-height:220px!important}
+ .channel .faderbank .fader-control{height:240px!important;min-height:240px!important}
+ .channel .fader-slot{height:220px!important;min-height:220px!important}
+ .channel .fader-slot input[type=range]{width:205px!important;min-width:205px!important}
+}
+</style>
+
 </head><body>
 <header><div class="brandblock"><div class="brandmark">▶</div><div><div class="brand">UNYIL <em>DIGITAL MIXER</em></div><div class="sub">PROFESSIONAL AUDIO MIXER • LIVE STREAMING</div></div></div><nav class="topnav"><a href="#channels-section">⌂ HOME</a><a href="#eq31">∿ EQ</a><a href="#compressor-panel"> COMP</a><a href="#reverb-panel"> REVERB</a><a href="#delay-panel">◷ DELAY</a><a href="#crossover-panel"> CROSSOVER</a></nav><div class="status"><i></i><span id="state">ONLINE</span></div><div class="console-clock"><b id="clockTime">14:25:30</b><small id="clockDate">13 Des 2026</small></div></header>
 <main>
