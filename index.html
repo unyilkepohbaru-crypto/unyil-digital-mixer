@@ -417,6 +417,7 @@ main{width:100%;min-width:1320px;max-width:none;padding:8px 10px}
 
 <p class="hint">Catatan kompatibilitas: akses mikrofon memerlukan izin. Audio YouTube/tab harus dipilih melalui dialog Share Chrome dan opsi berbagi audio. Capture tab, pemilihan output, dan pemutaran latar bergantung pada browser/perangkat. Output USB bisa dipilih pada menu OUTPUT DEVICE jika perangkat USB audio terdeteksi dan browser mendukung pemilihan output. Tidak memakai virtual cable.</p>
 </main>
+<div hidden aria-hidden="true"><span id="trackCount"></span><div id="playlist"></div><button id="clearTracks" type="button"></button></div>
 <script>
 const $=id=>document.getElementById(id);let ctx=null,master=null,mixBus=null,crossoverNodes=[],compressor=null,analyser=null,channels=[],streams=[],tracks=[],padFiles={},padPlayers=[],soloSet=new Set(),activeBank='A',reverbGain=null,delayGain=null,delayNode=null;
 const names=['MIC 1','MIC 2','AUX 1','AUX 2','MUSIC','GAME','VOICE','FX','BGM','MEDIA','LINE IN','LINE OUT'];
