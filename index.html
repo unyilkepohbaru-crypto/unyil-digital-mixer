@@ -891,7 +891,57 @@ main>section:not(.console-layout):not(.bottom-layout){display:none!important}
 </style><style id="eq31-per-channel">
 .eq-channel-select{display:flex;align-items:center;gap:8px;margin:5px 0 7px;color:#d8e9f8;font-size:10px;font-weight:900}
 .eq-channel-select select{flex:1;min-width:0;background:#0b1726;color:#fff;border:1px solid #2789c7;border-radius:5px;padding:6px;font-weight:800}
-</style><style id="eq-curve-touch-control">#eqCurve{display:block;width:100%;height:auto;min-height:110px;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}#eqCurve:active{cursor:grabbing}</style><style id="eq-visible-control-points">#eqCurve{background:linear-gradient(180deg,#071321,#0a1c2d);border:1px solid #33536d;border-radius:7px;overflow:visible;touch-action:none!important}#eqCurve{filter:drop-shadow(0 0 5px #00aaff55)}</style></head><body>
+</style><style id="eq-curve-touch-control">#eqCurve{display:block;width:100%;height:auto;min-height:110px;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}#eqCurve:active{cursor:grabbing}</style><style id="eq-visible-control-points">#eqCurve{background:linear-gradient(180deg,#071321,#0a1c2d);border:1px solid #33536d;border-radius:7px;overflow:visible;touch-action:none!important}#eqCurve{filter:drop-shadow(0 0 5px #00aaff55)}</style>
+<style id="per-channel-fader-visible-marker">
+<!-- PER-CHANNEL FADER POSITION VISIBILITY -->
+.channel .faderbank .fader-control .fader-slot input[type="range"]{
+  cursor:grab!important;
+  outline:none!important;
+  -webkit-tap-highlight-color:transparent!important;
+  touch-action:none!important;
+}
+.channel .faderbank .fader-control .fader-slot input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none!important;
+  appearance:none!important;
+  width:36px!important;
+  height:25px!important;
+  margin-top:-9px!important;
+  border:2px solid #ffffff!important;
+  border-radius:3px!important;
+  background:linear-gradient(180deg,#f8ffff 0%,#a9c5d5 22%,#eafaff 45%,#159bd0 50%,#07557e 58%,#d9f5ff 100%)!important;
+  box-shadow:0 0 0 2px #06121d,0 0 10px 3px #00cfff,0 2px 6px #000!important;
+}
+.channel .faderbank .fader-control .fader-slot input[type="range"]::-moz-range-thumb{
+  width:36px!important;
+  height:25px!important;
+  border:2px solid #ffffff!important;
+  border-radius:3px!important;
+  background:linear-gradient(180deg,#f8ffff 0%,#a9c5d5 22%,#eafaff 45%,#159bd0 50%,#07557e 58%,#d9f5ff 100%)!important;
+  box-shadow:0 0 0 2px #06121d,0 0 10px 3px #00cfff,0 2px 6px #000!important;
+}
+.channel .faderbank .fader-control .fader-slot input[type="range"]:active{
+  cursor:grabbing!important;
+}
+.channel .faderbank .fader-control .fader-slot input[type="range"]:active::-webkit-slider-thumb,
+.channel .faderbank .fader-control .fader-slot input[type="range"]:focus::-webkit-slider-thumb{
+  background:linear-gradient(180deg,#fff 0%,#fff4a8 25%,#ffdf35 48%,#f28b00 58%,#fff0a6 100%)!important;
+  box-shadow:0 0 0 2px #101820,0 0 0 5px #ffcb36,0 0 15px 5px #ffb300,0 2px 6px #000!important;
+}
+.channel .faderbank .fader-control .fader-slot input[type="range"]:active::-moz-range-thumb,
+.channel .faderbank .fader-control .fader-slot input[type="range"]:focus::-moz-range-thumb{
+  background:linear-gradient(180deg,#fff 0%,#fff4a8 25%,#ffdf35 48%,#f28b00 58%,#fff0a6 100%)!important;
+  box-shadow:0 0 0 2px #101820,0 0 0 5px #ffcb36,0 0 15px 5px #ffb300,0 2px 6px #000!important;
+}
+.channel .fader-readout{
+  min-width:54px!important;
+  padding:0 4px!important;
+  border:1px solid #087f9d!important;
+  border-radius:3px!important;
+  background:#061722!important;
+  box-shadow:inset 0 0 7px #00bfff44,0 0 5px #00bfff33!important;
+}
+</style>
+</head><body>
 <header><div class="brandblock"><div class="brandmark">▶</div><div><div class="brand">UNYIL <em>DIGITAL MIXER</em></div><div class="sub">PROFESSIONAL AUDIO MIXER • LIVE STREAMING</div></div></div><nav class="topnav"><a href="#channels-section">⌂ HOME</a><a href="#eq31">∿ EQ</a><a href="#compressor-panel"> COMP</a><a href="#reverb-panel"> REVERB</a><a href="#delay-panel">◷ DELAY</a><a href="#crossover-panel"> CROSSOVER</a></nav><div class="status"><i></i><span id="state">ONLINE</span></div><div class="console-clock"><b id="clockTime">14:25:30</b><small id="clockDate">13 Des 2026</small></div></header>
 <main>
 
