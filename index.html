@@ -1192,4 +1192,42 @@ function drawEqCurve(){const c=$('eqCurve');if(!c)return;const g=c.getContext('2
 function moveEqFromPointer(ev){const c=$('eqCurve'),r=c.getBoundingClientRect(),x=Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(ev.clientY-r.top)/r.height)),i=Math.round(x*30),v=Math.round(((.5-y)*24)*2)/2,ch=+$('eqChannel').value;eqValues[ch][i]=Math.max(-12,Math.min(12,v));localStorage.setItem('unyilChannelGraphicEQ',JSON.stringify(eqValues));if($('eq'+i)){$('eq'+i).value=eqValues[ch][i];$('eqv'+i).textContent=eqValues[ch][i]>0?'+'+eqValues[ch][i]:eqValues[ch][i]}if(eqNodes[ch]&&eqNodes[ch][i]&&ctx)eqNodes[ch][i].gain.setTargetAtTime(eqValues[ch][i],ctx.currentTime,.02);drawEqCurve()}function enableEqCurveTouch(){const c=$('eqCurve');if(!c||c.dataset.dragEnabled)return;c.dataset.dragEnabled='1';c.style.touchAction='none';c.style.cursor='crosshair';let dragging=false;c.addEventListener('pointerdown',e=>{dragging=true;c.setPointerCapture(e.pointerId);moveEqFromPointer(e)});c.addEventListener('pointermove',e=>{if(dragging)moveEqFromPointer(e)});const stop=()=>dragging=false;c.addEventListener('pointerup',stop);c.addEventListener('pointercancel',stop);c.addEventListener('lostpointercapture',stop)}
 function updateConsoleClock(){const d=new Date();const t=$('clockTime'),dt=$('clockDate');if(t)t.textContent=d.toLocaleTimeString('id-ID',{hour12:false});if(dt)dt.textContent=d.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});}updateConsoleClock();setInterval(updateConsoleClock,1000);
 buildChannels();buildBands();buildEqBands();enableEqCurveTouch();refreshPads();drawEqCurve();if(localStorage.getItem('unyilLyrics')){$('lyrics').value=localStorage.getItem('unyilLyrics');$('lyricView').textContent=$('lyrics').value}
-</script></body></html>
+</script>
+<script id="sync-channel-eq-to-right-graph">
+(function(){
+ const channelBox=document.getElementById('channels');
+ if(!channelBox || channelBox.dataset.eqGraphSync==='1') return;
+ channelBox.dataset.eqGraphSync='1';
+ channelBox.addEventListener('click',function(ev){
+  const btn=ev.target.closest('.channel-eq-button');
+  if(!btn) return;
+  const match=btn.id.match(/^eqbtn(\\d+)$/);
+  if(!match) return;
+  const index=Number(match[1]), picker=document.getElementById('eqChannel');
+  if(!picker) return;
+  picker.value=String(index);
+  if(typeof loadEqChannel==='function') loadEqChannel();
+  document.querySelectorAll('.channel-eq-button').forEach((el,i)=>{
+   el.classList.toggle('graph-selected',i===index);
+  });
+  const title=document.querySelector('#eq31 .eq-channel-select label');
+  if(title) title.textContent='EDIT CHANNEL • '+(typeof names!=='undefined'?names[index]:'CHANNEL '+(index+1));
+ });
+ const picker=document.getElementById('eqChannel');
+ if(picker) picker.addEventListener('change',function(){
+  const index=Number(picker.value);
+  document.querySelectorAll('.channel-eq-button').forEach((el,i)=>{
+   el.classList.toggle('graph-selected',i===index);
+  });
+ });
+})();
+</script>
+<style id="eq-graph-selected-channel">
+.channel .channel-eq-button.graph-selected{
+ background:linear-gradient(180deg,#087fbd,#07304b)!important;
+ color:#fff!important;border-color:#58d9ff!important;
+ box-shadow:0 0 8px #08bfff, inset 0 1px 3px #fff8!important;
+}
+</style>
+
+</body></html>
