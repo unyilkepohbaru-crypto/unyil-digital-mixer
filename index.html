@@ -511,7 +511,26 @@ main{max-width:none!important;width:100%!important;padding:8px 8px 10px!importan
  .bottom-layout>.panel{min-height:130px!important}
 }
 
-</style></head><body>
+</style>
+<style>
+/* FIX: 12 slim mixer strips in one horizontal console row */
+html,body{overflow-x:auto!important}
+main{width:1320px!important;min-width:1320px!important;max-width:none!important}
+header{width:1320px!important;min-width:1320px!important}
+.console-layout{display:grid!important;grid-template-columns:minmax(0,1fr) 330px!important;gap:8px!important;align-items:stretch!important}
+.channel-panel{min-width:0!important;overflow-x:auto!important}
+.channelgrid{display:grid!important;width:100%!important;min-width:930px!important;grid-template-columns:repeat(12,minmax(72px,1fr))!important;grid-auto-flow:row!important;gap:4px!important}
+.channel{min-width:0!important;width:auto!important}
+.console-side{display:grid!important;grid-template-columns:1fr!important;grid-template-rows:190px auto 1fr!important;min-width:0!important}
+@media(max-width:1350px){
+ html,body{overflow-x:auto!important}
+ main,header{width:1320px!important;min-width:1320px!important}
+ .console-layout{grid-template-columns:minmax(0,1fr) 330px!important}
+ .channelgrid{grid-template-columns:repeat(12,minmax(72px,1fr))!important}
+}
+</style>
+
+</head><body>
 <header><div class="brandblock"><div class="brandmark">▶</div><div><div class="brand">UNYIL <em>DIGITAL MIXER</em></div><div class="sub">PROFESSIONAL AUDIO MIXER • LIVE STREAMING</div></div></div><nav class="topnav"><a href="#channels-section">⌂ HOME</a><a href="#eq31">∿ EQ</a><a href="#compressor-panel"> COMP</a><a href="#reverb-panel"> REVERB</a><a href="#delay-panel">◷ DELAY</a><a href="#crossover-panel"> CROSSOVER</a></nav><div class="status"><i></i><span id="state">READY</span></div></header>
 <main>
 
