@@ -449,4 +449,19 @@ $('save').onclick=()=>{let d={master:$('master').value,controls:names.map((_,i)=
 $('load').onclick=()=>{try{let d=JSON.parse(localStorage.getItem('unyilDigitalMixerPreset'));if(!d)throw Error('Preset belum ada.');$('master').value=d.master;$('master').oninput();d.controls.forEach((c,i)=>Object.entries(c).forEach(([k,v])=>{$(k+i).value=v;$('v_'+k+i).textContent=v}));['threshold','ratio','reverb','delayWet','delayTime'].forEach(k=>{if(d[k]!=null){$(k).value=d[k];$(k).dispatchEvent(new Event('input'))}});names.forEach((_,i)=>applyChannel(i));log('Preset berhasil dimuat.')}catch(e){log(e.message)}};
 function drawEqCurve(){const c=$('eqCurve');if(!c)return;const g=c.getContext('2d'),w=c.width,h=c.height;g.clearRect(0,0,w,h);g.strokeStyle='#293b4e';g.lineWidth=1;for(let i=0;i<=10;i++){let x=i*w/10;g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}for(let i=0;i<=6;i++){let y=i*h/6;g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}const pts=[[0,.70],[.12,.48],[.25,.36],[.38,.51],[.50,.38],[.63,.47],[.75,.34],[.88,.46],[1,.67]];g.beginPath();pts.forEach((p,i)=>{let x=p[0]*w,y=p[1]*h;i?g.lineTo(x,y):g.moveTo(x,y)});g.lineWidth=5;g.strokeStyle='#13c9ff';g.shadowColor='#00aaff';g.shadowBlur=12;g.stroke();g.shadowBlur=0;g.lineTo(w,h);g.lineTo(0,h);g.closePath();let gr=g.createLinearGradient(0,0,w,0);gr.addColorStop(0,'#08aaff88');gr.addColorStop(.5,'#12d77a66');gr.addColorStop(1,'#c33cff88');g.fillStyle=gr;g.fill();pts.slice(1,-1).forEach((p,i)=>{g.beginPath();g.arc(p[0]*w,p[1]*h,7,0,Math.PI*2);g.fillStyle=['#24d9ff','#20ee83','#f4d42c','#f35caa','#9c74ff'][i%5];g.fill()})}
 buildChannels();buildBands();refreshPads();drawEqCurve();if(localStorage.getItem('unyilLyrics')){$('lyrics').value=localStorage.getItem('unyilLyrics');$('lyricView').textContent=$('lyrics').value}
-</script></body></html>
+</script>
+<style id="restore-visible-channels">
+#channels-section{display:block!important;visibility:visible!important;opacity:1!important;min-height:180px!important}
+#channels{display:grid!important;grid-template-columns:repeat(4,minmax(105px,1fr))!important;gap:6px!important;min-height:120px!important}
+#channels .channel{display:block!important;visibility:visible!important;opacity:1!important;min-width:0!important}
+@media(min-width:900px){#channels{grid-template-columns:repeat(6,minmax(110px,1fr))!important}}
+</style>
+<script id="channel-render-recovery">
+(function(){
+ const host=document.getElementById('channels');
+ if(!host || host.children.length) return;
+ const labels=['MIC 1','MIC 2','AUX 1','AUX 2','MUSIC','GAME','VOICE','FX','BGM','MEDIA','LINE IN','LINE OUT'];
+ host.innerHTML=labels.map((name,i)=>'<article class="channel"><div class="chhead"><b>'+(i+1)+'</b><span>'+name+'</span><i class="led"></i></div><div class="ctrl"><label>GAIN <b>100</b></label><input type="range" min="0" max="150" value="100"></div><div class="faderbank"><div class="meter"><i></i></div><div class="ctrl"><label>FADER <b>80</b></label><input type="range" min="0" max="100" value="80"></div></div><div class="btnrow"><button type="button">MUTE</button><button type="button">SOLO</button></div><div class="ctrl"><label>PAN</label><input type="range" min="-100" max="100" value="0"></div></article>').join('');
+})();
+</script>
+</body></html>
