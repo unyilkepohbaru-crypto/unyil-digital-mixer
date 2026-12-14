@@ -1147,6 +1147,16 @@ main>section:not(.console-layout):not(.bottom-layout){display:none!important}
 .channel .faderbank>.meter.dual-spectrum i:after,.channel .faderbank>.meter.dual-spectrum b:after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:#fff9}
 @media(max-width:760px){.channel .faderbank>.meter.dual-spectrum{height:220px!important;min-height:220px!important;width:19px!important;min-width:19px!important}}
 </style>
+<style id="hardware-fader-style">
+/* Fader hardware: recessed dark channel, polished metal rail and broad metal cap */
+.channel .fader-slot{background:linear-gradient(90deg,#080c11 0,#111a23 18%,#05090e 50%,#111a23 82%,#070b10 100%)!important;border:1px solid #344351!important;border-radius:7px!important;box-shadow:inset 0 2px 8px #000,0 1px 0 #71808c55!important}
+.channel .fader-slot:before{content:"";position:absolute;left:50%;top:5px;bottom:5px;width:12px;transform:translateX(-50%);border-radius:8px;background:linear-gradient(90deg,#020406 0,#66727b 18%,#dce2e5 35%,#77838b 52%,#202a32 78%,#030609 100%);box-shadow:inset 0 0 4px #000,0 0 2px #cbd4da55;pointer-events:none}
+.channel .fader-slot input[type=range]::-webkit-slider-runnable-track{height:10px!important;border:1px solid #c3cbd0!important;border-radius:5px!important;background:linear-gradient(180deg,#080d12 0,#252f38 24%,#aeb8bf 47%,#e5e9eb 50%,#59656e 75%,#080d12 100%)!important;box-shadow:inset 0 1px 4px #000,0 0 3px #dce5ec55!important}
+.channel .fader-slot input[type=range]::-webkit-slider-thumb{width:38px!important;height:25px!important;margin-top:-9px!important;border:1px solid #f7fafb!important;border-radius:4px!important;background:linear-gradient(180deg,#ffffff 0%,#d5dce0 13%,#78848c 29%,#f4f6f7 43%,#a3adb4 54%,#eef1f2 69%,#68747d 86%,#dce2e5 100%)!important;box-shadow:0 3px 6px #000d,inset 0 1px 2px #fff,inset 0 -2px 2px #303a42!important}
+.channel .fader-slot input[type=range]::-moz-range-track{height:10px!important;border:1px solid #c3cbd0!important;border-radius:5px!important;background:linear-gradient(180deg,#080d12 0,#252f38 24%,#aeb8bf 47%,#e5e9eb 50%,#59656e 75%,#080d12 100%)!important;box-shadow:inset 0 1px 4px #000,0 0 3px #dce5ec55!important}
+.channel .fader-slot input[type=range]::-moz-range-thumb{width:38px!important;height:25px!important;border:1px solid #f7fafb!important;border-radius:4px!important;background:linear-gradient(180deg,#fff 0%,#d5dce0 13%,#78848c 29%,#f4f6f7 43%,#a3adb4 54%,#eef1f2 69%,#68747d 86%,#dce2e5 100%)!important;box-shadow:0 3px 6px #000d,inset 0 1px 2px #fff,inset 0 -2px 2px #303a42!important}
+.channel .fader-control>label{color:#cbd5dd!important;text-shadow:0 1px 2px #000!important}
+</style>
 </head><body>
 <header><div class="brandblock"><div class="brandmark">▶</div><div><div class="brand">UNYIL <em>DIGITAL MIXER</em></div><div class="sub">PROFESSIONAL AUDIO MIXER • LIVE STREAMING</div></div></div><nav class="topnav"><a href="#channels-section">⌂ HOME</a><a href="#eq31">∿ EQ</a><a href="#compressor-panel"> COMP</a><a href="#reverb-panel"> REVERB</a><a href="#delay-panel">◷ DELAY</a><a href="#crossover-panel"> CROSSOVER</a></nav><div class="status"><i></i><span id="state">ONLINE</span></div><div class="console-clock"><b id="clockTime">14:25:30</b><small id="clockDate">13 Des 2026</small></div></header>
 <main>
