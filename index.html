@@ -530,6 +530,21 @@ header{width:1320px!important;min-width:1320px!important}
 }
 </style>
 
+
+<style id="android-fader-fix">
+/* Android Chrome: render a true vertical fader track and thumb */
+.channel .faderbank{display:flex!important;align-items:stretch!important;justify-content:center!important;gap:7px!important;height:178px!important;min-height:178px!important;flex:0 0 178px!important;overflow:visible!important}
+.channel .faderbank .meter{display:block!important;position:relative!important;float:none!important;width:9px!important;min-width:9px!important;height:150px!important;min-height:150px!important;flex:0 0 9px!important;margin:0!important}
+.channel .faderbank .fader-control{display:flex!important;position:relative!important;flex:1 1 auto!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;width:auto!important;height:168px!important;min-height:168px!important;margin:0!important;padding:0!important;overflow:visible!important}
+.channel .faderbank .fader-control>label{display:block!important;width:100%!important;height:18px!important;min-height:18px!important;text-align:center!important;color:#eaf2f8!important;font-size:8px!important}
+.channel .faderbank .fader-slot{display:flex!important;align-items:center!important;justify-content:center!important;position:relative!important;flex:1 1 auto!important;width:100%!important;height:145px!important;min-height:145px!important;overflow:visible!important}
+.channel .faderbank .fader-slot input[type=range]{display:block!important;position:relative!important;appearance:slider-vertical!important;-webkit-appearance:slider-vertical!important;writing-mode:vertical-lr!important;direction:rtl!important;width:30px!important;min-width:30px!important;height:138px!important;min-height:138px!important;margin:0 auto!important;padding:0!important;transform:none!important;background:transparent!important;border:0!important;box-shadow:none!important;accent-color:#dce5ed!important;opacity:1!important;visibility:visible!important}
+.channel .faderbank .fader-slot input[type=range]::-webkit-slider-runnable-track{width:8px!important;height:100%!important;border:1px solid #aeb8c0!important;border-radius:4px!important;background:linear-gradient(90deg,#111923,#d5dde2 45%,#46535e 75%,#111923)!important}
+.channel .faderbank .fader-slot input[type=range]::-webkit-slider-thumb{-webkit-appearance:none!important;appearance:none!important;width:27px!important;height:20px!important;border:1px solid #fff!important;border-radius:3px!important;background:linear-gradient(180deg,#fff,#aebbc5 40%,#e9eef1 55%,#64717b)!important;box-shadow:0 2px 5px #000!important}
+.channel .faderbank .fader-slot input[type=range]::-moz-range-track{width:8px!important;border:1px solid #aeb8c0!important;border-radius:4px!important;background:linear-gradient(90deg,#111923,#d5dde2 45%,#46535e 75%,#111923)!important}
+.channel .faderbank .fader-slot input[type=range]::-moz-range-thumb{width:27px!important;height:20px!important;border:1px solid #fff!important;border-radius:3px!important;background:linear-gradient(180deg,#fff,#aebbc5 40%,#e9eef1 55%,#64717b)!important}
+</style>
+
 </head><body>
 <header><div class="brandblock"><div class="brandmark">▶</div><div><div class="brand">UNYIL <em>DIGITAL MIXER</em></div><div class="sub">PROFESSIONAL AUDIO MIXER • LIVE STREAMING</div></div></div><nav class="topnav"><a href="#channels-section">⌂ HOME</a><a href="#eq31">∿ EQ</a><a href="#compressor-panel"> COMP</a><a href="#reverb-panel"> REVERB</a><a href="#delay-panel">◷ DELAY</a><a href="#crossover-panel"> CROSSOVER</a></nav><div class="status"><i></i><span id="state">READY</span></div></header>
 <main>
